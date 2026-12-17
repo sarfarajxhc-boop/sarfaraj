@@ -19,7 +19,7 @@ import { updateUI, buildLog } from "./ui.js";
 // ---------------------------------------------------------------- timeline
 // 0 → 20s    bud, stem, bloom, macro and orbit
 // 20 → 29.7  "read": the camera zooms onto real words on the petals, one language at a time
-// 29.7 → 35  pull back to the full rose, quote, hold
+// 29.7 → 35  pull back to the full rose and hold
 // then (live page only) explore mode: orbit, zoom, search any language
 const SPOT_LANGS = ["Tamil", "Hindi", "Korean", "Arabic", "French"];
 const SPOT_START = 20.2;
@@ -138,6 +138,24 @@ async function init() {
   const roseGroup = new THREE.Group();
   scene.add(roseGroup);
 
+  // Keep the full flower visually dominant on the left, leaving a clean lane for the right panel.
+  const applyRoseLayout = () => {
+    const mobile = window.innerWidth <= 760;
+    const compact = window.innerWidth <= 1100;
+    roseGroup.position.set(mobile ? 0 : compact ? -1.05 : -1.48, mobile ? 0.85 : 0, 0);
+    const scale = mobile ? 0.88 : compact ? 1.12 : 1.25;
+    roseGroup.scale.setScalar(scale);
+  };
+  applyRoseLayout();
+
+  const sampleRoseCameraCurve = (time, outPos, outTarget) => {
+    sampleCameraCurve(time, outPos, outTarget);
+    outPos.x += roseGroup.position.x;
+    outTarget.x += roseGroup.position.x;
+    outPos.y += roseGroup.position.y;
+    outTarget.y += roseGroup.position.y;
+  };
+
   const atlas = await createLanguageTextAtlas(renderer);
   const data = buildRoseGeometryBuffers(atlas.entries);
   const plane = new THREE.PlaneGeometry(1, 1);
@@ -202,7 +220,7 @@ async function init() {
     let follow = 5.8; // damping rate
     let spotInfo = null;
     if (t < ROSE_END) {
-      sampleCameraCurve(t, desiredPos, desiredTarget);
+      sampleRoseCameraCurve(t, desiredPos, desiredTarget);
     } else if (t < SPOT_END) {
       const i = Math.min(spots.length - 1, Math.floor((t - SPOT_START) / SPOT_DUR));
       const s = spots[Math.max(0, i)];
@@ -214,7 +232,7 @@ async function init() {
       desiredTarget.copy(wp);
       follow = 3.6;
     } else {
-      sampleCameraCurve(25, desiredPos, desiredTarget);
+      sampleRoseCameraCurve(25, desiredPos, desiredTarget);
       follow = 1.7;
     }
 
@@ -240,7 +258,7 @@ async function init() {
     camera.lookAt(lookAt);
 
     composer.render();
-    updateUI(t, snap, DURATION, { spot: spotInfo, quote: smooth(SPOT_END + 1.0, SPOT_END + 2.4, t) });
+    updateUI(t, snap, DURATION, { spot: spotInfo });
   }
 
   window.renderAt = renderAt;
@@ -255,6 +273,7 @@ async function init() {
   // ================================================================ live page
   const fit = () => {
     [W, H] = size();
+    applyRoseLayout();
     camera.aspect = W / H;
     camera.updateProjectionMatrix();
     renderer.setSize(W, H, false);
@@ -273,7 +292,6 @@ async function init() {
 
   let mode = "intro"; // intro | explore
   let start = performance.now();
-  let quoteFade = 1;
   const settledSnap = evaluateTimeline(ROSE_END);
   let focus = null;        // spot currently focused in explore mode
   let flying = false;
@@ -299,7 +317,7 @@ async function init() {
     camera.position.copy(p0);
     controls.target.copy(l0);
     camera.lookAt(l0);
-    sampleCameraCurve(25, desiredPos, desiredTarget);
+    sampleRoseCameraCurve(25, desiredPos, desiredTarget);
     flyTo(desiredPos, desiredTarget);
     document.body.classList.add("exploring");
     ui.q.focus({ preventScroll: true });
@@ -313,7 +331,6 @@ async function init() {
     document.body.classList.remove("exploring");
     start = performance.now();
     lastT = null;
-    quoteFade = 1;
   }
 
   function flyTo(pos, target) {
@@ -326,7 +343,7 @@ async function init() {
   function overview() {
     if (focus) focus.mesh.visible = false;
     focus = null;
-    sampleCameraCurve(25, desiredPos, desiredTarget);
+    sampleRoseCameraCurve(25, desiredPos, desiredTarget);
     flyTo(desiredPos, desiredTarget);
   }
 
@@ -419,12 +436,10 @@ async function init() {
       } else controls.update();
 
       if (focus) focus.mesh.material.opacity = Math.min(1, focus.mesh.material.opacity + dt * 2.5);
-      quoteFade = Math.max(0, quoteFade - dt * 0.8);
       setFov(fovAt(DURATION));
       composer.render();
       updateUI(DURATION, settledSnap, DURATION, {
         spot: focus ? { ...focus.lang, alpha: focus.mesh.material.opacity } : null,
-        quote: focus ? 0 : quoteFade,
       });
     }
     requestAnimationFrame(loop);

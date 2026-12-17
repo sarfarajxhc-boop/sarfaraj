@@ -48,11 +48,6 @@ export function updateUI(t, snap, duration, extra) {
   $("timer").textContent = `00:${String(s).padStart(2, "0")}`;
   $("progress").style.width = `${Math.min(100, (t / duration) * 100)}%`;
 
-  // quote
-  const q = extra.quote;
-  $("quote").style.opacity = q.toFixed(3);
-  $("quote").style.transform = `translateY(${(1 - q) * 10}px)`;
-
   // language spotlight card
   const spot = $("spot");
   if (extra.spot && extra.spot.alpha > 0.001) {

@@ -83,10 +83,10 @@ const C_DEEP_CRIMSON = new THREE.Color('#9f102d');
 const C_WINE_BURGUNDY = new THREE.Color('#c51b3a');
 const C_VIBRANT_MAGENTA = new THREE.Color('#e32645');
 const C_RICH_ROSE = new THREE.Color('#f02b4d');
-const C_DUSTY_BLUSH = new THREE.Color('#ff5368');
-const C_PASTEL_PINK = new THREE.Color('#ff8792');
-const C_PEACH_BLUSH = new THREE.Color('#ffb0b4');
-const C_WHITE_ROSE = new THREE.Color('#ffe0df');
+const C_DUSTY_BLUSH = new THREE.Color('#f0445c');
+const C_PASTEL_PINK = new THREE.Color('#ff667b');
+const C_PEACH_BLUSH = new THREE.Color('#f58b91');
+const C_WHITE_ROSE = new THREE.Color('#ffc0c4');
 
 // Early bud neon-magenta/hot-pink palette
 const C_BUD_NEON_DEEP = new THREE.Color('#700b20');
@@ -437,9 +437,9 @@ export function buildRoseGeometryBuffers(
   };
 
   // =========================================================================
-  // 1. 52 SCULPTED ROSE PETALS (19,014 instances, Fibonacci 137.508°)
+  // 1. 64 SCULPTED ROSE PETALS (19,014 instances, Fibonacci 137.508°)
   // =========================================================================
-  const NUM_PETALS = 52;
+  const NUM_PETALS = 64;
   const GOLDEN_ANGLE = 137.50776405 * (Math.PI / 180);
   const petalSpecs: PetalSpec[] = [];
   const petalWeights: number[] = [];
@@ -451,8 +451,8 @@ export function buildRoseGeometryBuffers(
     const baseRadius = lerp(0.04, 0.46, Math.pow(t, 1.15));
     // Step baseY cleanly so petals cradle upward like a sculptural rose chalice
     const baseY = lerp(0.16, -0.16, Math.pow(t, 0.88));
-    const width = lerp(0.44, 1.78, Math.pow(t, 0.66));
-    const height = lerp(1.02, 1.88, Math.pow(t, 0.56));
+    const width = lerp(0.46, 1.88, Math.pow(t, 0.66));
+    const height = lerp(1.04, 1.96, Math.pow(t, 0.56));
 
     const budTilt = lerp(0.04, 0.22, t);
     // Upward-cupped garden rose proportions: inner spiral (0.12..0.38), mid-crown (0.40..0.72), outer petals (0.74..0.98 rad = 56 deg!)
