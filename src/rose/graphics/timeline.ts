@@ -110,8 +110,8 @@ export interface TimelineSnapshot {
   stemProgress: number; // 0..1
   bloomProgress: number; // 0..1
   macroDim: number; // 0..1
-  sentenceCount: number; // 0..22186
-  languageCount: number; // 0..117
+  sentenceCount: number; // 0..22000
+  languageCount: number; // 0..110
   quoteOpacity: number; // 0..1
   isComplete: boolean;
 }
@@ -129,7 +129,7 @@ export function evaluateTimeline(elapsedRaw: number): TimelineSnapshot {
   // Act 1 (0 -> 4.2s): petals gather from cosmic drift into tight glowing ovoid bud
   const gatherProgress = 0.12 + 0.88 * quintic(elapsed / 4.25);
 
-  // Act 2 (2.5 -> 5.5s): emerald stem crystallizes downward + leaves & sepals emerge
+  // Act 2 (2.5 -> 5.5s): golden stem crystallizes downward + leaves & sepals emerge
   const stemProgress = quintic((elapsed - 2.4) / 3.15);
 
   // Act 3 (5.35 -> 11.75s): outer-to-inner petal-by-petal outward unfurling
@@ -141,18 +141,18 @@ export function evaluateTimeline(elapsedRaw: number): TimelineSnapshot {
   const macroDim = macroIn * macroOut;
 
   // Counters:
-  // sentences: 0 -> ~20,500 by 4.0s, then climbs to 22,186 by 6.8s and locks
+  // sentences: 0 -> ~20,500 by 4.0s, then climbs to 22,000 by 6.8s and locks
   let sentenceCount = 0;
   if (elapsed <= 4.0) {
     sentenceCount = Math.round(20500 * Math.pow(smoothstep(0.0, 4.0, elapsed), 0.78));
   } else if (elapsed <= 6.8) {
-    sentenceCount = Math.round(20500 + (22186 - 20500) * smoothstep(4.0, 6.8, elapsed));
+    sentenceCount = Math.round(20500 + (22000 - 20500) * smoothstep(4.0, 6.8, elapsed));
   } else {
-    sentenceCount = 22186;
+    sentenceCount = 22000;
   }
 
-  // languages: swiftly counts 1 -> 117 by 2.8s
-  const languageCount = elapsed <= 0.05 ? 1 : Math.min(117, Math.round(1 + 116 * smoothstep(0.05, 2.8, elapsed)));
+  // languages: swiftly counts 1 -> 110 by 2.8s
+  const languageCount = elapsed <= 0.05 ? 1 : Math.min(110, Math.round(1 + 109 * smoothstep(0.05, 2.8, elapsed)));
 
   // Poetic quote fade-in during Act 4 (23.5s -> 25.0s)
   const quoteOpacity = smoothstep(23.5, 25.0, elapsed);

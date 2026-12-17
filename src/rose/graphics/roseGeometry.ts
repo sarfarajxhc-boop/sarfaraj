@@ -1,12 +1,12 @@
 import * as THREE from 'three';
 import type { PhraseAtlasEntry } from './textAtlas';
 
-export const PETAL_INSTANCES = 19200;
+export const PETAL_INSTANCES = 19014;
 export const SEPAL_INSTANCES = 650;
 export const STEM_INSTANCES = 1236;
 export const LEAF_INSTANCES = 1100;
 export const BASE_INSTANCES = SEPAL_INSTANCES + STEM_INSTANCES + LEAF_INSTANCES; // 2,986 exact
-export const TOTAL_INSTANCES = PETAL_INSTANCES + BASE_INSTANCES; // 22,186 exact
+export const TOTAL_INSTANCES = PETAL_INSTANCES + BASE_INSTANCES; // 22,000 exact
 
 export const PART_PETAL = 0.0;
 export const PART_SEPAL = 1.0;
@@ -78,20 +78,20 @@ function smoothstep(edge0: number, edge1: number, x: number): number {
 }
 
 // Botanical petal palette: deep velvety shadow creases -> rich rose -> luminous pastel rims
-const C_VELVET_SHADOW = new THREE.Color('#6b0c2c');
-const C_DEEP_CRIMSON = new THREE.Color('#8c143d');
-const C_WINE_BURGUNDY = new THREE.Color('#b52154');
-const C_VIBRANT_MAGENTA = new THREE.Color('#c83e6b');
-const C_RICH_ROSE = new THREE.Color('#d9467a');
-const C_DUSTY_BLUSH = new THREE.Color('#e86a92');
-const C_PASTEL_PINK = new THREE.Color('#ffb3cb');
-const C_PEACH_BLUSH = new THREE.Color('#ffd6e4');
-const C_WHITE_ROSE = new THREE.Color('#fff0f5');
+const C_VELVET_SHADOW = new THREE.Color('#4b0718');
+const C_DEEP_CRIMSON = new THREE.Color('#9f102d');
+const C_WINE_BURGUNDY = new THREE.Color('#c51b3a');
+const C_VIBRANT_MAGENTA = new THREE.Color('#e32645');
+const C_RICH_ROSE = new THREE.Color('#f02b4d');
+const C_DUSTY_BLUSH = new THREE.Color('#ff5368');
+const C_PASTEL_PINK = new THREE.Color('#ff8792');
+const C_PEACH_BLUSH = new THREE.Color('#ffb0b4');
+const C_WHITE_ROSE = new THREE.Color('#ffe0df');
 
 // Early bud neon-magenta/hot-pink palette
-const C_BUD_NEON_DEEP = new THREE.Color('#8f114b');
-const C_BUD_HOT_PINK = new THREE.Color('#f74799');
-const C_BUD_LIGHT_NEON = new THREE.Color('#ff85c0');
+const C_BUD_NEON_DEEP = new THREE.Color('#700b20');
+const C_BUD_HOT_PINK = new THREE.Color('#e51d40');
+const C_BUD_LIGHT_NEON = new THREE.Color('#ff6979');
 
 // Stem, calyx & leaf bioluminescent emerald/mint palette
 const C_GREEN_DEEP = new THREE.Color('#065f46');
@@ -336,7 +336,7 @@ function evalSepalSurface(
 export function buildRoseGeometryBuffers(
   atlasEntries: PhraseAtlasEntry[]
 ): RoseGeometryData {
-  const rand = createRng(22186);
+  const rand = createRng(22000);
   const numLangs = atlasEntries.length;
 
   const base = createBufferSet(BASE_INSTANCES);
@@ -437,7 +437,7 @@ export function buildRoseGeometryBuffers(
   };
 
   // =========================================================================
-  // 1. 52 SCULPTED ROSE PETALS (19,200 instances, Fibonacci 137.508°)
+  // 1. 52 SCULPTED ROSE PETALS (19,014 instances, Fibonacci 137.508°)
   // =========================================================================
   const NUM_PETALS = 52;
   const GOLDEN_ANGLE = 137.50776405 * (Math.PI / 180);
@@ -737,10 +737,10 @@ export function buildRoseGeometryBuffers(
       tmpBudQuat.copy(tmpBloomQuat);
 
       tmpColor
-        .copy(C_GREEN_EMERALD)
-        .lerp(C_GREEN_BRIGHT, 0.35 + 0.45 * (Math.sin(theta * 2.0 + tStem * 6.0) * 0.5 + 0.35))
-        .lerp(C_GREEN_MINT, (1.0 - tStem) * 0.32 + rand() * 0.16);
-      tmpBudCol.copy(tmpColor).lerp(C_GREEN_MINT, 0.3);
+        .copy(new THREE.Color('#9b702c'))
+        .lerp(new THREE.Color('#e2bd68'), 0.35 + 0.45 * (Math.sin(theta * 2.0 + tStem * 6.0) * 0.5 + 0.35))
+        .lerp(new THREE.Color('#ffe2a0'), (1.0 - tStem) * 0.32 + rand() * 0.16);
+      tmpBudCol.copy(tmpColor).lerp(new THREE.Color('#f2d28b'), 0.3);
 
       const entry = pickLanguage(basePtr);
       writeToSet(

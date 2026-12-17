@@ -281,7 +281,6 @@ async function init() {
   const searchCache = new Map();
 
   const ui = {
-    skip: document.getElementById("skip"),
     replay: document.getElementById("replay"),
     fs: document.getElementById("fs"),
     overview: document.getElementById("overview"),
@@ -380,7 +379,6 @@ async function init() {
     if (b) { e.preventDefault(); focusLanguage(+b.dataset.i); }
   });
 
-  ui.skip.addEventListener("click", enterExplore);
   ui.replay.addEventListener("click", replay);
   ui.overview.addEventListener("click", overview);
   ui.fs.addEventListener("click", () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()));

@@ -82,7 +82,7 @@ export const LANGUAGES: LanguageEntry[] = [
   { id: 69, name: 'Quechua', phrase: 'Kuyayki', fontFamily: SANS },
   { id: 70, name: 'Haitian Creole', phrase: 'Mwen renmen ou', fontFamily: SANS },
 
-  // 71–117: 47 Additional Authentic World Languages (Total = 117)
+  // 71–110: Additional World Languages (Total = 110)
   { id: 71, name: 'Chinese (Traditional)', phrase: '我愛你', fontFamily: '"Noto Sans TC", "Microsoft JhengHei", sans-serif' },
   { id: 72, name: 'Cantonese', phrase: '我鍾意你', fontFamily: '"Noto Sans TC", "Microsoft JhengHei", sans-serif' },
   { id: 73, name: 'Marathi', phrase: 'मी तुझ्यावर प्रेम करतो', fontFamily: '"Noto Sans Devanagari", "Nirmala UI", sans-serif' },
@@ -123,11 +123,4 @@ export const LANGUAGES: LanguageEntry[] = [
   { id: 108, name: 'Oromo', phrase: 'Si jaalladha', fontFamily: SANS },
   { id: 109, name: 'Tigrinya', phrase: 'የፍቅረካ እየ', fontFamily: '"Noto Sans Ethiopic", "Nyala", sans-serif' },
   { id: 110, name: 'Malagasy', phrase: 'Tiako ianao', fontFamily: SANS },
-  { id: 111, name: 'Xhosa', phrase: 'Ndiyakuthanda', fontFamily: SANS },
-  { id: 112, name: 'Shona', phrase: 'Ndinokuda', fontFamily: SANS },
-  { id: 113, name: 'Kinyarwanda', phrase: 'Ndagukunda', fontFamily: SANS },
-  { id: 114, name: 'Luganda', phrase: 'Nkwagala', fontFamily: SANS },
-  { id: 115, name: 'Chichewa', phrase: 'Ndikukonda', fontFamily: SANS },
-  { id: 116, name: 'Lingala', phrase: 'Nalingi yo', fontFamily: SANS },
-  { id: 117, name: 'Fijian', phrase: 'Au domoni iko', fontFamily: SANS },
 ];

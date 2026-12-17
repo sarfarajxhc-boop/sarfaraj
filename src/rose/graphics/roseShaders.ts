@@ -206,7 +206,7 @@ export const ROSE_FRAGMENT_SHADER = /* glsl */ `
       baseCol *= coreDepth;
       baseCol += vec3(0.16, 0.09, 0.12) * fresnel * (0.4 + 0.6 * vLayerIndex);
     } else {
-      baseCol = baseCol * 1.38 + vec3(0.08, 0.24, 0.17) * fresnel;
+      baseCol = baseCol * 1.30 + vec3(0.22, 0.15, 0.045) * fresnel;
     }
 
     // Distance-based macro separation without blowing out foreground text
