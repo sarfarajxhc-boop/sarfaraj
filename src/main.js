@@ -25,7 +25,7 @@ const SPOT_LANGS = ["Tamil", "Hindi", "Korean", "Arabic", "French"];
 const SPOT_START = 20.2;
 const SPOT_DUR = 1.9;
 const SPOT_END = SPOT_START + SPOT_LANGS.length * SPOT_DUR;
-const LOTUS_END = 20.0; // rose animation is fully settled by here
+const ROSE_END = 20.0; // rose animation is fully settled by here
 const DURATION = 35.0;
 
 const QS = new URLSearchParams(location.search);
@@ -138,18 +138,17 @@ async function init() {
   const roseGroup = new THREE.Group();
   scene.add(roseGroup);
 
-  // Give the rose a stronger presence on the side opposite the dedication panel.
-  // The modest scale increase keeps the full bloom in frame while making it feel richer.
-  const applyLotusLayout = () => {
+  // Keep the full flower visually dominant on the left, leaving a clean lane for the right panel.
+  const applyRoseLayout = () => {
     const mobile = window.innerWidth <= 760;
     const compact = window.innerWidth <= 1100;
-    roseGroup.position.set(mobile ? -0.34 : compact ? -1.62 : -2.20, mobile ? 0.85 : 0, 0);
-    const scale = mobile ? 0.96 : compact ? 1.23 : 1.38;
+    roseGroup.position.set(mobile ? 0 : compact ? -1.05 : -1.48, mobile ? 0.85 : 0, 0);
+    const scale = mobile ? 0.88 : compact ? 1.12 : 1.25;
     roseGroup.scale.setScalar(scale);
   };
-  applyLotusLayout();
+  applyRoseLayout();
 
-  const sampleLotusCameraCurve = (time, outPos, outTarget) => {
+  const sampleRoseCameraCurve = (time, outPos, outTarget) => {
     sampleCameraCurve(time, outPos, outTarget);
     outPos.x += roseGroup.position.x;
     outTarget.x += roseGroup.position.x;
@@ -213,15 +212,15 @@ async function init() {
 
   // ---- the scripted reel (also used frame by frame for the MP4 export)
   function renderAt(t) {
-    const snap = evaluateTimeline(Math.min(t, LOTUS_END));
+    const snap = evaluateTimeline(Math.min(t, ROSE_END));
     setUniforms(t, snap);
     roseGroup.rotation.y = roseRotAt(t);
     roseGroup.updateMatrixWorld(true);
 
     let follow = 5.8; // damping rate
     let spotInfo = null;
-    if (t < LOTUS_END) {
-      sampleLotusCameraCurve(t, desiredPos, desiredTarget);
+    if (t < ROSE_END) {
+      sampleRoseCameraCurve(t, desiredPos, desiredTarget);
     } else if (t < SPOT_END) {
       const i = Math.min(spots.length - 1, Math.floor((t - SPOT_START) / SPOT_DUR));
       const s = spots[Math.max(0, i)];
@@ -233,7 +232,7 @@ async function init() {
       desiredTarget.copy(wp);
       follow = 3.6;
     } else {
-      sampleLotusCameraCurve(25, desiredPos, desiredTarget);
+      sampleRoseCameraCurve(25, desiredPos, desiredTarget);
       follow = 1.7;
     }
 
@@ -274,7 +273,7 @@ async function init() {
   // ================================================================ live page
   const fit = () => {
     [W, H] = size();
-    applyLotusLayout();
+    applyRoseLayout();
     camera.aspect = W / H;
     camera.updateProjectionMatrix();
     renderer.setSize(W, H, false);
@@ -293,7 +292,7 @@ async function init() {
 
   let mode = "intro"; // intro | explore
   let start = performance.now();
-  const settledSnap = evaluateTimeline(LOTUS_END);
+  const settledSnap = evaluateTimeline(ROSE_END);
   let focus = null;        // spot currently focused in explore mode
   let flying = false;
   const flyPos = new THREE.Vector3(), flyTarget = new THREE.Vector3();
@@ -318,7 +317,7 @@ async function init() {
     camera.position.copy(p0);
     controls.target.copy(l0);
     camera.lookAt(l0);
-    sampleLotusCameraCurve(25, desiredPos, desiredTarget);
+    sampleRoseCameraCurve(25, desiredPos, desiredTarget);
     flyTo(desiredPos, desiredTarget);
     document.body.classList.add("exploring");
     ui.q.focus({ preventScroll: true });
@@ -344,7 +343,7 @@ async function init() {
   function overview() {
     if (focus) focus.mesh.visible = false;
     focus = null;
-    sampleLotusCameraCurve(25, desiredPos, desiredTarget);
+    sampleRoseCameraCurve(25, desiredPos, desiredTarget);
     flyTo(desiredPos, desiredTarget);
   }
 
