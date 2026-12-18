@@ -138,12 +138,13 @@ async function init() {
   const roseGroup = new THREE.Group();
   scene.add(roseGroup);
 
-  // Keep the full flower visually dominant on the left, leaving a clean lane for the right panel.
+  // Give the rose a stronger presence on the side opposite the dedication panel.
+  // The modest scale increase keeps the full bloom in frame while making it feel richer.
   const applyLotusLayout = () => {
     const mobile = window.innerWidth <= 760;
     const compact = window.innerWidth <= 1100;
-    roseGroup.position.set(mobile ? -0.22 : compact ? -1.42 : -1.92, mobile ? 0.85 : 0, 0);
-    const scale = mobile ? 0.88 : compact ? 1.12 : 1.25;
+    roseGroup.position.set(mobile ? -0.34 : compact ? -1.62 : -2.20, mobile ? 0.85 : 0, 0);
+    const scale = mobile ? 0.96 : compact ? 1.23 : 1.38;
     roseGroup.scale.setScalar(scale);
   };
   applyLotusLayout();
