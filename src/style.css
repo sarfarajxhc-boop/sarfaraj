@@ -1,14 +1,14 @@
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
-:root{--red:#e32645;--red-soft:#ff8792;--gold:#d8b66b;--gold-soft:#f3d99d;--ink:#f5eee9;--muted:#a69b99;--line:rgba(216,182,107,.22);--black:#050507}
+:root{--red:#ff173f;--red-soft:#ff7188;--gold:#d8b66b;--gold-soft:#f3d99d;--ink:#f5eee9;--muted:#a69b99;--line:rgba(216,182,107,.22);--black:#030305}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:100%;height:100%;overflow:hidden;background:var(--black);color:var(--ink)}
 body{font-family:'Space Grotesk',sans-serif}
-#stage,.viewport{position:relative;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 27% 48%,rgba(116,7,30,.28) 0%,rgba(48,5,17,.16) 28%,#090609 57%,#030304 82%)}
+#stage,.viewport{position:relative;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 27% 48%,rgba(190,5,38,.38) 0%,rgba(105,3,25,.24) 29%,rgba(42,3,14,.16) 52%,#070508 72%,#020203 100%)}
 #gl{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
 .right-panel{position:absolute;z-index:4;right:clamp(28px,5.4vw,92px);top:0;width:min(360px,30vw);height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(48px,9vh,100px) 0 clamp(36px,6vh,70px);pointer-events:none}
 .identity,.search-block,.panel-bottom{pointer-events:auto}
 .eyebrow{font:9px 'JetBrains Mono',monospace;letter-spacing:.16em;color:var(--gold);display:flex;align-items:center;gap:10px;white-space:nowrap}
-.eyebrow span{width:6px;height:6px;background:var(--red);border-radius:50%;box-shadow:0 0 12px var(--red)}
+.eyebrow span{width:6px;height:6px;background:var(--red);border-radius:50%;box-shadow:0 0 9px var(--red),0 0 22px rgba(255,23,63,.55)}
 h1{font:400 clamp(44px,5.25vw,76px)/.88 'Cormorant Garamond',serif;letter-spacing:-.045em;margin:30px 0 30px;color:#f8f0eb;max-width:440px}
 h1 em{font-weight:400;color:#e8b8bd}
 .byline{display:flex;flex-direction:column;gap:7px;border-left:1px solid var(--gold);padding:3px 0 3px 16px}

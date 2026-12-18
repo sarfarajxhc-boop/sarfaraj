@@ -204,7 +204,9 @@ export const ROSE_FRAGMENT_SHADER = /* glsl */ `
       // Preserve rich glowing crimson spiral heart -> luminous blush on outer petals
       float coreDepth = mix(0.92, 1.06, smoothstep(0.0, 0.88, vLayerIndex));
       baseCol *= coreDepth;
-      baseCol += vec3(0.16, 0.09, 0.12) * fresnel * (0.4 + 0.6 * vLayerIndex);
+      // Richer cosmic crimson: deepen the red channel while retaining natural petal detail.
+      baseCol = mix(baseCol, baseCol * vec3(1.24, 0.78, 0.88), 0.42);
+      baseCol += vec3(0.24, 0.045, 0.085) * fresnel * (0.48 + 0.72 * vLayerIndex);
     } else {
       baseCol = baseCol * 1.30 + vec3(0.22, 0.15, 0.045) * fresnel;
     }
@@ -214,7 +216,7 @@ export const ROSE_FRAGMENT_SHADER = /* glsl */ `
     float macroNearBoost = 1.0 + 0.18 * (1.0 - smoothstep(0.55, 2.0, camDist));
     float depthFalloff = mix(1.0, smoothstep(7.0, 1.35, camDist) * 0.65 + 0.35, uMacroDim);
 
-    float gatherGlow = (1.0 - vGatherFactor) * 0.18;
+    float gatherGlow = (1.0 - vGatherFactor) * 0.24;
     vec3 finalCol = baseCol * macroNearBoost * depthFalloff + baseCol * gatherGlow;
 
     // Soft anti-aliased stroke coverage while writing depth cleanly

@@ -127,11 +127,11 @@ async function init() {
   renderer.setSize(W, H, false);
   renderer.setClearColor(new THREE.Color("#030305"), 1);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 0.96;
+  renderer.toneMappingExposure = 1.02;
 
   const composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
-  const bloomPass = new UnrealBloomPass(new THREE.Vector2(W, H), 0.24, 0.45, 0.62);
+  const bloomPass = new UnrealBloomPass(new THREE.Vector2(W, H), 0.34, 0.52, 0.50);
   composer.addPass(bloomPass);
   composer.addPass(new OutputPass());
 
@@ -142,7 +142,7 @@ async function init() {
   const applyRoseLayout = () => {
     const mobile = window.innerWidth <= 760;
     const compact = window.innerWidth <= 1100;
-    roseGroup.position.set(mobile ? 0 : compact ? -1.05 : -1.48, mobile ? 0.85 : 0, 0);
+    roseGroup.position.set(mobile ? -0.34 : compact ? -1.62 : -2.16, mobile ? 1.08 : 0, 0);
     const scale = mobile ? 0.88 : compact ? 1.12 : 1.25;
     roseGroup.scale.setScalar(scale);
   };

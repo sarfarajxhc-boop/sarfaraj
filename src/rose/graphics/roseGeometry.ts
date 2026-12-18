@@ -93,12 +93,12 @@ const C_BUD_NEON_DEEP = new THREE.Color('#700b20');
 const C_BUD_HOT_PINK = new THREE.Color('#e51d40');
 const C_BUD_LIGHT_NEON = new THREE.Color('#ff6979');
 
-// Stem, calyx & leaf bioluminescent emerald/mint palette
-const C_GREEN_DEEP = new THREE.Color('#065f46');
-const C_GREEN_EMERALD = new THREE.Color('#10b981');
-const C_GREEN_BRIGHT = new THREE.Color('#34d399');
-const C_GREEN_MINT = new THREE.Color('#6ee7b7');
-const C_GREEN_PALE = new THREE.Color('#a7f3d0');
+// Stem and leaf metallic-gold palette; the rose petals remain unchanged.
+const C_GREEN_DEEP = new THREE.Color('#765019');
+const C_GREEN_EMERALD = new THREE.Color('#b8842b');
+const C_GREEN_BRIGHT = new THREE.Color('#d9ad4e');
+const C_GREEN_MINT = new THREE.Color('#f0d17e');
+const C_GREEN_PALE = new THREE.Color('#fff0bf');
 
 interface PetalSpec {
   index: number;
