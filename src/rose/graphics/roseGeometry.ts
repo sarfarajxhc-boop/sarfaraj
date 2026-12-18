@@ -77,28 +77,28 @@ function smoothstep(edge0: number, edge1: number, x: number): number {
   return t * t * (3 - 2 * t);
 }
 
-// Botanical petal palette: deep velvety shadow creases -> rich rose -> luminous pastel rims
-const C_VELVET_SHADOW = new THREE.Color('#4b0718');
-const C_DEEP_CRIMSON = new THREE.Color('#9f102d');
-const C_WINE_BURGUNDY = new THREE.Color('#c51b3a');
-const C_VIBRANT_MAGENTA = new THREE.Color('#e32645');
-const C_RICH_ROSE = new THREE.Color('#f02b4d');
-const C_DUSTY_BLUSH = new THREE.Color('#f0445c');
-const C_PASTEL_PINK = new THREE.Color('#ff667b');
-const C_PEACH_BLUSH = new THREE.Color('#f58b91');
-const C_WHITE_ROSE = new THREE.Color('#ffc0c4');
+// Lotus petal palette: deep pink heart -> vivid pink -> soft luminous petal edges
+const C_VELVET_SHADOW = new THREE.Color('#65123b');
+const C_DEEP_CRIMSON = new THREE.Color('#b51e61');
+const C_WINE_BURGUNDY = new THREE.Color('#d82b7b');
+const C_VIBRANT_MAGENTA = new THREE.Color('#ed4b9b');
+const C_RICH_ROSE = new THREE.Color('#f45da9');
+const C_DUSTY_BLUSH = new THREE.Color('#f77bb8');
+const C_PASTEL_PINK = new THREE.Color('#ff9bcf');
+const C_PEACH_BLUSH = new THREE.Color('#ffc0df');
+const C_WHITE_ROSE = new THREE.Color('#ffe0ef');
 
 // Early bud neon-magenta/hot-pink palette
-const C_BUD_NEON_DEEP = new THREE.Color('#700b20');
-const C_BUD_HOT_PINK = new THREE.Color('#e51d40');
-const C_BUD_LIGHT_NEON = new THREE.Color('#ff6979');
+const C_BUD_NEON_DEEP = new THREE.Color('#70113e');
+const C_BUD_HOT_PINK = new THREE.Color('#e83b91');
+const C_BUD_LIGHT_NEON = new THREE.Color('#ff8ac5');
 
-// Stem and leaf metallic-gold palette; the rose petals remain unchanged.
-const C_GREEN_DEEP = new THREE.Color('#765019');
-const C_GREEN_EMERALD = new THREE.Color('#b8842b');
-const C_GREEN_BRIGHT = new THREE.Color('#d9ad4e');
-const C_GREEN_MINT = new THREE.Color('#f0d17e');
-const C_GREEN_PALE = new THREE.Color('#fff0bf');
+// Natural lotus stem and leaf palette: deep botanical green with fresh highlights.
+const C_GREEN_DEEP = new THREE.Color('#123b2a');
+const C_GREEN_EMERALD = new THREE.Color('#26734a');
+const C_GREEN_BRIGHT = new THREE.Color('#48a866');
+const C_GREEN_MINT = new THREE.Color('#8acb83');
+const C_GREEN_PALE = new THREE.Color('#c1e6a4');
 
 interface PetalSpec {
   index: number;
@@ -136,13 +136,15 @@ function evalPetalSurface(
 
   // Bud tapers gracefully to a pointed spiral crown; bloom flares into broad obovate rose petal
   const budWidthProfile = Math.sin(clamp(v, 0.04, 0.99) * Math.PI * 0.9) * (1.0 - 0.36 * v);
+  // Lotus petals stay broad toward their softly rounded tips instead of
+  // narrowing into the pointed, heart-shaped silhouette of a garden rose.
   const bloomWidthProfile =
-    Math.pow(Math.sin(clamp(v, 0.02, 1.0) * Math.PI * 0.74), 0.68) *
-    (0.32 + 0.78 * smoothstep(0.0, 0.5, v));
+    Math.pow(Math.sin(clamp(v, 0.02, 1.0) * Math.PI * 0.5), 0.58) *
+    (0.62 + 0.38 * smoothstep(0.0, 0.45, v));
   const widthProfile = lerp(budWidthProfile, bloomWidthProfile, openAmount);
 
-  // Classic gentle heart/pointed rose petal top contour
-  const topArch = 1.0 + 0.03 * Math.cos(u * Math.PI) - 0.045 * Math.exp(-u * u * 18.0) * smoothstep(0.75, 1.0, v);
+  // Gentle rounded lotus-petal crown.
+  const topArch = 1.0 + 0.025 * Math.cos(u * Math.PI) - 0.012 * Math.exp(-u * u * 12.0) * smoothstep(0.75, 1.0, v);
 
   // Subtle broad organic petal wave along upper rim
   const ruffleFactor = smoothstep(0.55, 1.0, v) * openAmount;
@@ -437,32 +439,34 @@ export function buildRoseGeometryBuffers(
   };
 
   // =========================================================================
-  // 1. 64 SCULPTED ROSE PETALS (19,014 instances, Fibonacci 137.508°)
+  // 1. 64 SCULPTED LOTUS PETALS (19,014 instances, three concentric tiers)
   // =========================================================================
   const NUM_PETALS = 64;
-  const GOLDEN_ANGLE = 137.50776405 * (Math.PI / 180);
   const petalSpecs: PetalSpec[] = [];
   const petalWeights: number[] = [];
 
   for (let i = 0; i < NUM_PETALS; i++) {
-    const t = i / (NUM_PETALS - 1);
-    const angle = i * GOLDEN_ANGLE;
+    const tier = i < 20 ? 0 : i < 42 ? 1 : 2;
+    const withinTier = tier === 0 ? i / 19 : tier === 1 ? (i - 20) / 21 : (i - 42) / 21;
+    const t = (tier + withinTier * 0.28) / 2.56;
+    const tierCount = tier === 0 ? 20 : tier === 1 ? 22 : 22;
+    const tierIndex = tier === 0 ? i : tier === 1 ? i - 20 : i - 42;
+    const angle = (tierIndex / tierCount) * Math.PI * 2 + tier * 0.16;
 
-    const baseRadius = lerp(0.04, 0.46, Math.pow(t, 1.15));
-    // Step baseY cleanly so petals cradle upward like a sculptural rose chalice
-    const baseY = lerp(0.16, -0.16, Math.pow(t, 0.88));
-    const width = lerp(0.46, 1.88, Math.pow(t, 0.66));
-    const height = lerp(1.04, 1.96, Math.pow(t, 0.56));
+    const baseRadius = tier === 0 ? lerp(0.035, 0.12, withinTier) : tier === 1 ? lerp(0.18, 0.28, withinTier) : lerp(0.34, 0.48, withinTier);
+    // Concentric lotus tiers form a clean open cup rather than a rose spiral.
+    const baseY = tier === 0 ? 0.18 : tier === 1 ? 0.02 : -0.12;
+    const width = tier === 0 ? lerp(0.72, 0.92, withinTier) : tier === 1 ? lerp(1.08, 1.28, withinTier) : lerp(1.34, 1.58, withinTier);
+    const height = tier === 0 ? 1.22 : tier === 1 ? 1.62 : 1.86;
 
-    const budTilt = lerp(0.04, 0.22, t);
-    // Upward-cupped garden rose proportions: inner spiral (0.12..0.38), mid-crown (0.40..0.72), outer petals (0.74..0.98 rad = 56 deg!)
-    const bloomTilt = lerp(0.12, 0.98, Math.pow(t, 0.86));
-    const cupDepth = lerp(0.16, 0.30, Math.sin(t * Math.PI * 0.85));
-    const curlBack = lerp(0.03, 0.24, smoothstep(0.25, 1.0, t));
-    const cornerCurl = lerp(0.01, 0.16, smoothstep(0.30, 1.0, t));
-    const ruffleFreq = lerp(0.8, 1.4, t);
-    const ruffleAmp = lerp(0.005, 0.028, smoothstep(0.35, 1.0, t));
-    const spiralTwist = lerp(0.55, 0.04, smoothstep(0.0, 0.42, t));
+    const budTilt = lerp(0.03, 0.16, t);
+    const bloomTilt = tier === 0 ? lerp(0.46, 0.62, withinTier) : tier === 1 ? lerp(0.72, 0.90, withinTier) : lerp(0.94, 1.12, withinTier);
+    const cupDepth = tier === 0 ? 0.25 : tier === 1 ? 0.22 : 0.17;
+    const curlBack = lerp(0.015, 0.075, t);
+    const cornerCurl = lerp(0.008, 0.045, t);
+    const ruffleFreq = lerp(0.65, 0.95, t);
+    const ruffleAmp = lerp(0.002, 0.012, t);
+    const spiralTwist = lerp(0.12, 0.015, t);
     const asymBias = (rand() - 0.5) * 1.4;
 
     const spec: PetalSpec = {
