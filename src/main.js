@@ -142,7 +142,7 @@ async function init() {
   const applyRoseLayout = () => {
     const mobile = window.innerWidth <= 760;
     const compact = window.innerWidth <= 1100;
-    roseGroup.position.set(mobile ? 0 : compact ? -1.05 : -1.48, mobile ? 0.85 : 0, 0);
+    roseGroup.position.set(mobile ? -0.22 : compact ? -1.42 : -1.92, mobile ? 0.85 : 0, 0);
     const scale = mobile ? 0.88 : compact ? 1.12 : 1.25;
     roseGroup.scale.setScalar(scale);
   };
